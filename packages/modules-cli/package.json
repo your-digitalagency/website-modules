@@ -1,0 +1,15 @@
+{
+  "name": "@website-modules/modules-cli",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "website-modules": "./src/cli.ts"
+  },
+  "dependencies": {
+    "@website-modules/cms-tina": "workspace:*"
+  },
+  "scripts": {
+    "check": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json"
+  }
+}

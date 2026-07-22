@@ -55,13 +55,55 @@ bunx github:your-digitalagency/website-modules add cms-tina
 
 ## Development
 
-The completed workspace should expose these package scripts:
+Install dependencies from the repository root:
 
 ```bash
-bun install             # Install dependencies
-bun run check           # Run Astro and TypeScript checks
-bun run build           # Create the production build
-bun test                # Run tests
+bun install
+```
+
+Run the local Astro fixture to develop or preview installed modules:
+
+```bash
+bun run dev
+```
+
+That delegates to `fixtures/astro-basic`, builds Tina's generated admin files
+for local preview, then starts Astro. Open:
+
+```text
+http://localhost:4321/
+http://localhost:4321/admin/
+```
+
+The CMS fixture uses `fixtures/astro-basic/.env` for Tina settings:
+
+```bash
+NEXT_PUBLIC_TINA_CLIENT_ID=your_tina_client_id
+NEXT_PUBLIC_TINA_BRANCH=module/cms
+TINA_TOKEN=your_tina_token
+```
+
+For local preview, the fixture skips TinaCloud validation and search indexing in
+`dev`, so placeholder values are enough to build the admin shell. Production
+`build` still runs Tina's normal cloud checks and needs real TinaCloud values.
+
+To reinstall the CMS module into the fixture while developing the installer:
+
+```bash
+cd fixtures/astro-basic
+bun ../../packages/modules-cli/src/cli.ts add cms-tina '--module-ref=workspace:*'
+```
+
+Generated Tina and Astro output is ignored by Git. Keep source changes in
+`packages/`, `fixtures/astro-basic/src/`, `fixtures/astro-basic/tina/config.ts`,
+and fixture content files.
+
+Useful checks from the repository root:
+
+```bash
+bun run check           # Run package TypeScript checks and Astro check
+bun test                # Run installer tests
+bun run build           # Build packages and the fixture
 ```
 
 Use `bun install --frozen-lockfile` in CI and deployment environments.
