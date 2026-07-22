@@ -1,0 +1,4 @@
+interface:
+  display_name: "Implement Astro Project"
+  short_description: "Core Astro template implementation workflow"
+  default_prompt: "Use $implement-astro-project to implement this change according to the template core architecture and quality rules."
