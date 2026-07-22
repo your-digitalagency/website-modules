@@ -1,26 +1,50 @@
-# Astro + Bun Project Template
+# Website Modules
 
-A minimal, production-minded starting point for modern content-driven websites.
-It combines Astro, strict TypeScript, and Bun with project-local agent skills
-that encourage current framework guidance and small, maintainable solutions.
+Reusable website modules for projects created from `website-template`.
 
-> [!NOTE]
-> This repository currently contains the stack decisions and agent skills. The
-> Astro application scaffold has not been generated yet. Commands under
-> **Development** become available after the scaffold and its `package.json`
-> are added.
+This repository is the shared source of truth for optional capabilities such as
+CMS, booking, and other website add-ons. Modules are developed once here, then
+installed into individual Astro projects on demand with Bun and pinned Git refs.
 
 ## Stack
 
 | Area | Choice | Why |
 | --- | --- | --- |
-| Web framework | [Astro](https://astro.build/) | Static-first output, excellent content and SEO support, optional interactive islands |
+| Web framework | [Astro](https://astro.build/) | Target framework for fixtures and consuming websites |
 | Language | [TypeScript](https://www.typescriptlang.org/) in strict mode | Strong contracts and safer refactoring |
 | Runtime and package manager | [Bun](https://bun.com/) | Fast installs and a single tool for scripts, builds, and tests |
 | Client-side framework | None by default | Ship HTML and CSS first; add an island only when interaction requires it |
 | Styling | Native CSS by default | Keep the dependency surface small until the design system proves it needs more |
 
-## Engineering principles
+## Basic Idea
+
+```text
+website-modules/
+  package.json
+  bun.lock
+  README.md
+  docs/
+  packages/
+    modules-cli/
+    cms-tina/
+  fixtures/
+    astro-basic/
+```
+
+- `packages/modules-cli/` installs modules into consuming projects.
+- `packages/cms-tina/` contains the TinaCMS module.
+- `fixtures/astro-basic/` is a small Astro project used to test installs.
+- `docs/` keeps implementation plans and architecture notes.
+- Consuming websites keep their own content, routes, design, secrets, and
+  deployment config.
+
+Install modules through the Git-backed CLI:
+
+```bash
+bunx github:your-digitalagency/website-modules add cms-tina
+```
+
+## Engineering Principles
 
 - Prefer static generation; add server rendering only for genuinely dynamic routes.
 - Keep pages and shared UI in Astro components. Hydrate only the interactive component.
@@ -29,55 +53,37 @@ that encourage current framework guidance and small, maintainable solutions.
 - Do not simplify away accessibility, validation, security, or data-loss protection.
 - Commit `bun.lock` and use frozen installs in CI and production.
 
-## Create a project
-
-1. Select **Use this template** on GitHub and create a new repository.
-2. Clone the new repository.
-3. Replace the project name, description, canonical site URL, and this README's
-   template-specific text.
-4. Add the minimal Astro scaffold with strict TypeScript, preserving `.agents/`
-   and `skills-lock.json`.
-5. Commit the generated `bun.lock` with the application source.
-
-Astro's current setup guide is the source of truth for scaffolding and version
-requirements: [Install Astro](https://docs.astro.build/en/install-and-setup/).
-
 ## Development
 
-The completed scaffold should expose these package scripts:
+The completed workspace should expose these package scripts:
 
 ```bash
 bun install             # Install dependencies
-bun run dev             # Start the local development server
 bun run check           # Run Astro and TypeScript checks
 bun run build           # Create the production build
-bun run preview         # Preview the production build locally
 bun test                # Run tests
 ```
 
 Use `bun install --frozen-lockfile` in CI and deployment environments.
 
-## Expected structure
+## Planned Structure
 
 ```text
 .
 ├── .agents/skills/     # Project-local Codex skills
-├── public/             # Assets copied without processing
-├── src/
-│   ├── components/     # Reusable Astro components and interactive islands
-│   ├── content/        # Typed content collections, when needed
-│   ├── layouts/        # Shared page shells
-│   ├── pages/          # File-based routes
-│   └── styles/         # Global styles, tokens, and utilities
-├── astro.config.ts
+├── docs/               # Plans and architecture notes
+├── fixtures/
+│   └── astro-basic/    # Minimal Astro fixture for install tests
+├── packages/
+│   ├── modules-cli/    # Bun CLI for adding modules to projects
+│   └── cms-tina/       # TinaCMS module
 ├── bun.lock
 ├── package.json
 ├── skills-lock.json
-└── tsconfig.json
+└── README.md
 ```
 
-Create directories only when the project needs them; an empty convention is not
-an architecture.
+Create directories when the first real implementation needs them.
 
 ## Project-local agent skills
 
@@ -94,9 +100,9 @@ the project:
 Review skill updates before accepting them; agent skills execute with the
 permissions of the active coding agent.
 
-## Production checklist
+## Release Checklist
 
-Before merging or deploying:
+Before tagging a module release:
 
 ```bash
 bun run check
@@ -106,28 +112,20 @@ bun run build
 
 Also verify:
 
-- The production build completes without warnings that affect correctness.
-- Every public route has appropriate title, description, canonical URL, and
-  social metadata.
-- Keyboard navigation, focus states, contrast, and reduced-motion behavior work.
-- Images have explicit dimensions and useful alternative text.
-- No secrets or server-only values are exposed to client code.
-- Client-side JavaScript is justified by a user interaction.
-
-## Deployment
-
-Deploy as a static site by default. Add an official Astro adapter only when the
-project requires server-rendered routes, middleware, or API endpoints. Run
-`bun run check` and `bun run build` after changing an adapter or integration.
+- Fixture installs complete without warnings that affect correctness.
+- Running the same installer twice is safe.
+- Existing project files are not overwritten unexpectedly.
+- Generated files keep secrets and public browser code separate.
+- The release tag is documented for consuming projects.
 
 ## Documentation
 
+- [Reusable Website Modules Plan](docs/implementation-plan/reusable-website-modules-plan.md)
+- [TinaCMS Module Plan](docs/implementation-plan/tina-cms-module-plan.md)
 - [Astro documentation](https://docs.astro.build/)
-- [Astro project structure](https://docs.astro.build/en/basics/project-structure/)
 - [Bun documentation](https://bun.com/docs)
 - [TypeScript documentation](https://www.typescriptlang.org/docs/)
 
 ## License
 
-Choose and add a license before publishing a project created from this template.
-
+Choose and add a license before sharing this repository.
