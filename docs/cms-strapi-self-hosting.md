@@ -52,6 +52,11 @@ In Strapi, enable Internationalization and configure Czech (`cs`) as the default
 content locale. Localize public content types such as pages, articles, news,
 site settings, slugs, and SEO fields.
 
+The local `fixtures/strapi-cms` app does this automatically during development:
+it starts with `STRAPI_PLUGIN_I18N_INIT_LOCALE_CODE=cs`, creates the Czech
+content locale if it is missing, makes it the default content locale, and sets
+existing admin users' preferred interface language to Czech.
+
 For the admin UI, configure Czech in `src/admin/app.ts`:
 
 ```ts
