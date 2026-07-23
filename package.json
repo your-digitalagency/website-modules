@@ -8,12 +8,17 @@
   },
   "workspaces": [
     "packages/*",
-    "fixtures/*"
+    "fixtures/astro-*"
   ],
   "scripts": {
-    "dev": "bun run --cwd fixtures/astro-basic dev",
-    "check": "bun run --cwd packages/cms-tina check && bun run --cwd packages/modules-cli check && bun run --cwd fixtures/astro-basic check",
-    "build": "bun run --cwd packages/cms-tina build && bun run --cwd packages/modules-cli build && bun run --cwd fixtures/astro-basic build",
+    "dev": "bun scripts/dev.ts",
+    "dev:basic": "bun run --cwd fixtures/astro-basic dev",
+    "dev:tina": "bun run --cwd fixtures/astro-cms-tina dev",
+    "dev:strapi": "bun scripts/dev-strapi.ts",
+    "dev:strapi:cms": "npm run --prefix fixtures/strapi-cms develop",
+    "dev:strapi:connector": "bun run --cwd packages/cms-strapi dev",
+    "check": "bun run --cwd packages/cms-tina check && bun run --cwd packages/cms-strapi check && bun run --cwd packages/modules-cli check && bun run --cwd fixtures/astro-basic check && bun run --cwd fixtures/astro-cms-tina check",
+    "build": "bun run --cwd packages/cms-tina build && bun run --cwd packages/cms-strapi build && bun run --cwd packages/modules-cli build && bun run --cwd fixtures/astro-basic build",
     "test": "bun test"
   },
   "devDependencies": {

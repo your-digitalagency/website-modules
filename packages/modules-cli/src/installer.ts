@@ -1,5 +1,6 @@
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
+import { strapiDefaultLocale } from "../../cms-strapi/src/index.ts";
 import { createCmsTinaCollections, tinaDependencyVersions } from "../../cms-tina/src/index.ts";
 
 type JsonObject = Record<string, unknown>;
@@ -13,7 +14,8 @@ export type InstallResult = {
   changed: string[];
 };
 
-const defaultModuleRef = "github:your-digitalagency/website-modules#cms-tina-v0.1.0";
+const defaultCmsTinaModuleRef = "github:your-digitalagency/website-modules#cms-tina-v0.1.0";
+const defaultCmsStrapiModuleRef = "github:your-digitalagency/website-modules#cms-strapi-v0.1.0";
 
 const fileExists = async (path: string) => {
   try {
@@ -114,6 +116,19 @@ const contentConfig = () => `import { defineCmsContentCollections } from "@websi
 export const collections = defineCmsContentCollections();
 `;
 
+const strapiContentConfig = () => `import { defineCmsStrapiCollections, strapiDefaultLocale } from "@website-modules/cms-strapi/astro";
+
+const baseUrl = import.meta.env.STRAPI_URL ?? "http://localhost:1337";
+const token = import.meta.env.STRAPI_API_TOKEN;
+const locale = import.meta.env.STRAPI_DEFAULT_LOCALE ?? strapiDefaultLocale;
+
+export const collections = defineCmsStrapiCollections({
+  baseUrl,
+  token,
+  locale
+});
+`;
+
 const middleware = () => `import { defineMiddleware } from "astro:middleware";
 
 export const onRequest = defineMiddleware((context, next) => {
@@ -128,6 +143,11 @@ export const onRequest = defineMiddleware((context, next) => {
 const envExample = `NEXT_PUBLIC_TINA_CLIENT_ID=
 NEXT_PUBLIC_TINA_BRANCH=main
 TINA_TOKEN=
+`;
+
+const strapiEnvExample = `STRAPI_URL=http://localhost:1337
+STRAPI_API_TOKEN=
+STRAPI_DEFAULT_LOCALE=${strapiDefaultLocale}
 `;
 
 const seedFiles = {
@@ -166,7 +186,27 @@ CMS module installed.
 `
 } as const;
 
-export const installCmsTina = async ({ cwd, moduleRef = defaultModuleRef }: InstallOptions): Promise<InstallResult> => {
+const mergeEnvExample = async (cwd: string, content: string, changed: string[]) => {
+  const envPath = join(cwd, ".env.example");
+  if (await fileExists(envPath)) {
+    const current = await readFile(envPath, "utf8");
+    const missing = content
+      .split("\n")
+      .filter((line) => line && !current.includes(`${line.split("=")[0]}=`));
+    if (missing.length > 0) {
+      await writeFile(envPath, `${current.trimEnd()}\n${missing.join("\n")}\n`);
+      changed.push(envPath);
+    }
+  } else {
+    await writeFile(envPath, content);
+    changed.push(envPath);
+  }
+};
+
+export const installCmsTina = async ({
+  cwd,
+  moduleRef = defaultCmsTinaModuleRef
+}: InstallOptions): Promise<InstallResult> => {
   const changed: string[] = [];
   const packageJsonPath = join(cwd, "package.json");
   const packageJson = await readJsonObject(packageJsonPath);
@@ -197,32 +237,42 @@ export const installCmsTina = async ({ cwd, moduleRef = defaultModuleRef }: Inst
     await writeIfChanged(join(cwd, relativePath), content, changed);
   }
 
-  const envPath = join(cwd, ".env.example");
-  if (await fileExists(envPath)) {
-    const current = await readFile(envPath, "utf8");
-    const missing = envExample
-      .split("\n")
-      .filter((line) => line && !current.includes(`${line.split("=")[0]}=`));
-    if (missing.length > 0) {
-      await writeFile(envPath, `${current.trimEnd()}\n${missing.join("\n")}\n`);
-      changed.push(envPath);
-    }
-  } else {
-    await writeFile(envPath, envExample);
-    changed.push(envPath);
-  }
+  await mergeEnvExample(cwd, envExample, changed);
 
   return { changed };
 };
 
-export const listModules = () => ["cms-tina"];
+export const installCmsStrapi = async ({
+  cwd,
+  moduleRef = defaultCmsStrapiModuleRef
+}: InstallOptions): Promise<InstallResult> => {
+  const changed: string[] = [];
+  const packageJsonPath = join(cwd, "package.json");
+  const packageJson = await readJsonObject(packageJsonPath);
+  const dependencies = getRecord(packageJson, "dependencies");
+
+  dependencies["@website-modules/cms-strapi"] = moduleRef;
+  await writeFile(packageJsonPath, `${JSON.stringify(packageJson, null, 2)}\n`);
+  changed.push(packageJsonPath);
+
+  await writeIfChanged(join(cwd, "src/content.config.ts"), strapiContentConfig(), changed);
+  await mergeEnvExample(cwd, strapiEnvExample, changed);
+
+  return { changed };
+};
+
+export const listModules = () => ["cms-tina", "cms-strapi"];
 
 export const doctor = async (cwd: string) => {
   const packageJson = await readJsonObject(join(cwd, "package.json"));
   const dependencies = getRecord(packageJson, "dependencies");
   return {
     hasCmsTina: typeof dependencies["@website-modules/cms-tina"] === "string",
+    hasCmsStrapi: typeof dependencies["@website-modules/cms-strapi"] === "string",
     hasTinaConfig: await fileExists(join(cwd, "tina/config.ts")),
+    hasStrapiContentConfig:
+      (await fileExists(join(cwd, "src/content.config.ts"))) &&
+      (await readFile(join(cwd, "src/content.config.ts"), "utf8")).includes("@website-modules/cms-strapi"),
     collections: createCmsTinaCollections().map((collection) => collection.name)
   };
 };

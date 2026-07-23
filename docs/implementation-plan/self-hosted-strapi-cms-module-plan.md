@@ -26,17 +26,20 @@ Reference sources:
 - Add `packages/cms-strapi` with strict TypeScript helpers for Strapi REST
   response types, Czech default locale `cs`, locale-aware query builders, and
   optional API token support.
-- Export Astro Content Layer helpers using `strapi-community-astro-loader`.
+- Export Astro Content Layer helpers using a native custom Astro loader. The
+  community Strapi loader currently peers on Astro 6, while this repository uses
+  Astro 7.
 - Extend `packages/modules-cli` with `cms-strapi` support in `list`, `doctor`,
   and `add`.
-- Install `@website-modules/cms-strapi` and the Strapi Astro loader into
-  consuming sites.
+- Install `@website-modules/cms-strapi` into consuming sites.
 - Generate `src/content.config.ts` only if missing, preserving the installer
   convention of refusing to overwrite project-owned files.
 - Add `.env.example` keys:
   `STRAPI_URL`, `STRAPI_API_TOKEN`, and `STRAPI_DEFAULT_LOCALE=cs`.
 - Document self-hosted Strapi setup with Community Edition, PostgreSQL for
   production, SQLite only for local development, and self-owned upload storage.
+- Keep `fixtures/strapi-cms` as a local development-only Strapi app. Do not
+  install or copy it into consuming websites.
 
 ## Localization
 

@@ -1,0 +1,20 @@
+{
+  "name": "@website-modules/fixture-astro-cms-tina",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tinacms build --skip-cloud-checks --skip-indexing --skip-search-index && astro dev",
+    "check": "astro check",
+    "build": "tinacms build && astro build"
+  },
+  "dependencies": {
+    "astro": "7.1.3",
+    "@website-modules/cms-tina": "workspace:*",
+    "tinacms": "3.11.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.9",
+    "@tinacms/cli": "2.5.6"
+  }
+}

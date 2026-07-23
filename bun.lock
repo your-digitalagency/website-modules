@@ -13,6 +13,16 @@
       "name": "@website-modules/fixture-astro-basic",
       "version": "0.1.0",
       "dependencies": {
+        "astro": "7.1.3",
+      },
+      "devDependencies": {
+        "@astrojs/check": "0.9.9",
+      },
+    },
+    "fixtures/astro-cms-tina": {
+      "name": "@website-modules/fixture-astro-cms-tina",
+      "version": "0.1.0",
+      "dependencies": {
         "@website-modules/cms-tina": "workspace:*",
         "astro": "7.1.3",
         "tinacms": "3.11.0",
@@ -20,6 +30,16 @@
       "devDependencies": {
         "@astrojs/check": "0.9.9",
         "@tinacms/cli": "2.5.6",
+      },
+    },
+    "packages/cms-strapi": {
+      "name": "@website-modules/cms-strapi",
+      "version": "0.1.0",
+      "devDependencies": {
+        "astro": "7.1.3",
+      },
+      "peerDependencies": {
+        "astro": "^7.1.3",
       },
     },
     "packages/cms-tina": {
@@ -41,6 +61,7 @@
         "website-modules": "./src/cli.ts",
       },
       "dependencies": {
+        "@website-modules/cms-strapi": "workspace:*",
         "@website-modules/cms-tina": "workspace:*",
       },
     },
@@ -832,9 +853,13 @@
 
     "@vweevers/length-prefixed-stream": ["@vweevers/length-prefixed-stream@1.0.0", "", { "dependencies": { "inherits": "^2.0.3", "readable-stream": "^4.0.0", "varint": "^5.0.0" } }, "sha512-0LRYNcKW2t/bWJmiKYhPIUVwz4iMNpC3aPh3UdvfUS8B+68kHpdht7pPcuawb08057rXuyuxZXavcVpoVL01AA=="],
 
+    "@website-modules/cms-strapi": ["@website-modules/cms-strapi@workspace:packages/cms-strapi"],
+
     "@website-modules/cms-tina": ["@website-modules/cms-tina@workspace:packages/cms-tina"],
 
     "@website-modules/fixture-astro-basic": ["@website-modules/fixture-astro-basic@workspace:fixtures/astro-basic"],
+
+    "@website-modules/fixture-astro-cms-tina": ["@website-modules/fixture-astro-cms-tina@workspace:fixtures/astro-cms-tina"],
 
     "@website-modules/modules-cli": ["@website-modules/modules-cli@workspace:packages/modules-cli"],
 

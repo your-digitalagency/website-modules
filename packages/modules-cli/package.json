@@ -6,6 +6,7 @@
     "website-modules": "./src/cli.ts"
   },
   "dependencies": {
+    "@website-modules/cms-strapi": "workspace:*",
     "@website-modules/cms-tina": "workspace:*"
   },
   "scripts": {

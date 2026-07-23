@@ -1,0 +1,39 @@
+{
+  "name": "strapi-cms",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A Strapi application",
+  "scripts": {
+    "build": "APP_KEYS=fixtureKeyA,fixtureKeyB API_TOKEN_SALT=fixtureApiTokenSalt ADMIN_JWT_SECRET=fixtureAdminJwtSecret TRANSFER_TOKEN_SALT=fixtureTransferTokenSalt JWT_SECRET=fixtureJwtSecret ENCRYPTION_KEY=fixtureEncryptionKey STRAPI_TELEMETRY_DISABLED=true strapi build",
+    "console": "APP_KEYS=fixtureKeyA,fixtureKeyB API_TOKEN_SALT=fixtureApiTokenSalt ADMIN_JWT_SECRET=fixtureAdminJwtSecret TRANSFER_TOKEN_SALT=fixtureTransferTokenSalt JWT_SECRET=fixtureJwtSecret ENCRYPTION_KEY=fixtureEncryptionKey STRAPI_TELEMETRY_DISABLED=true strapi console",
+    "dev": "APP_KEYS=fixtureKeyA,fixtureKeyB API_TOKEN_SALT=fixtureApiTokenSalt ADMIN_JWT_SECRET=fixtureAdminJwtSecret TRANSFER_TOKEN_SALT=fixtureTransferTokenSalt JWT_SECRET=fixtureJwtSecret ENCRYPTION_KEY=fixtureEncryptionKey STRAPI_TELEMETRY_DISABLED=true strapi develop",
+    "develop": "APP_KEYS=fixtureKeyA,fixtureKeyB API_TOKEN_SALT=fixtureApiTokenSalt ADMIN_JWT_SECRET=fixtureAdminJwtSecret TRANSFER_TOKEN_SALT=fixtureTransferTokenSalt JWT_SECRET=fixtureJwtSecret ENCRYPTION_KEY=fixtureEncryptionKey STRAPI_TELEMETRY_DISABLED=true strapi develop",
+    "start": "APP_KEYS=fixtureKeyA,fixtureKeyB API_TOKEN_SALT=fixtureApiTokenSalt ADMIN_JWT_SECRET=fixtureAdminJwtSecret TRANSFER_TOKEN_SALT=fixtureTransferTokenSalt JWT_SECRET=fixtureJwtSecret ENCRYPTION_KEY=fixtureEncryptionKey STRAPI_TELEMETRY_DISABLED=true strapi start",
+    "strapi": "APP_KEYS=fixtureKeyA,fixtureKeyB API_TOKEN_SALT=fixtureApiTokenSalt ADMIN_JWT_SECRET=fixtureAdminJwtSecret TRANSFER_TOKEN_SALT=fixtureTransferTokenSalt JWT_SECRET=fixtureJwtSecret ENCRYPTION_KEY=fixtureEncryptionKey STRAPI_TELEMETRY_DISABLED=true strapi",
+    "upgrade": "npx @strapi/upgrade latest",
+    "upgrade:dry": "npx @strapi/upgrade latest --dry"
+  },
+  "dependencies": {
+    "@strapi/plugin-users-permissions": "5.50.2",
+    "@strapi/strapi": "5.50.2",
+    "better-sqlite3": "12.8.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "react-router-dom": "^6.0.0",
+    "styled-components": "^6.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=20.0.0 <=26.x.x",
+    "npm": ">=6.0.0"
+  },
+  "strapi": {
+    "uuid": "48ba70a9-180b-4c9d-b4ea-04a2d65fd5a1",
+    "installId": "35c7dfad151ad31f779af9c4417ae7ba730c0161ad3bcb21d9f563e623da3cdc"
+  }
+}
