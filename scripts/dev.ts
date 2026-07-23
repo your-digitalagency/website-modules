@@ -9,14 +9,9 @@ type DevTarget = {
 
 const targets: DevTarget[] = [
   {
-    name: "cms-tina",
-    description: "run the Tina-installed Astro fixture",
-    script: "dev:tina"
-  },
-  {
     name: "cms-strapi",
-    description: "run the local self-hosted Strapi fixture",
-    script: "dev:strapi"
+    description: "run the cms-strapi Astro connector and Strapi app",
+    script: "dev:cms-strapi"
   },
   {
     name: "astro-basic",

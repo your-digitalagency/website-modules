@@ -1,4 +1,4 @@
 {
   "extends": "astro/tsconfigs/strict",
-  "exclude": ["dist/**", "public/admin/**", "tina/**"]
+  "exclude": ["dist/**"]
 }

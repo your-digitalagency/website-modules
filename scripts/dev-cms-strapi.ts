@@ -1,11 +1,11 @@
 const children = [
-  Bun.spawn(["bun", "run", "--cwd", "packages/cms-strapi", "dev"], {
+  Bun.spawn(["bun", "run", "--cwd", "modules/cms-strapi/astro", "dev"], {
     stdin: "inherit",
     stdout: "inherit",
     stderr: "inherit"
   }),
   Bun.spawn(["npm", "run", "develop"], {
-    cwd: "fixtures/strapi-cms",
+    cwd: "modules/cms-strapi/strapi",
     stdin: "inherit",
     stdout: "inherit",
     stderr: "inherit"

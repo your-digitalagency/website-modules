@@ -11,9 +11,11 @@ project keeps ownership of its content, routes, styling, secrets, and deployment
 
 ```text
 website-modules/
-  packages/
+  modules/
     modules-cli/
-    cms-tina/
+    cms-strapi/
+      astro/
+      strapi/
   fixtures/
     astro-basic/
 ```
@@ -47,9 +49,10 @@ The installer should:
 
 ## Module Contract
 
-Each module package should contain reusable implementation, types, schema helpers,
-and installer templates. The consuming site should own project-specific decisions:
-content, secrets, routes, brand styling, deployment, and any local extensions.
+Each module should contain the reusable implementation, types, source templates,
+and documentation needed by consuming projects. The consuming site should own
+project-specific decisions: content, secrets, routes, brand styling, deployment,
+and any local extensions.
 
 Modules should expose:
 
@@ -60,7 +63,8 @@ Modules should expose:
 
 Modules should avoid:
 
-- Copying full source trees into projects.
+- Copying full source trees into projects unless the module deliberately ships a
+  customer-owned app, such as `cms-strapi/strapi`.
 - Adding SSR, adapters, endpoints, or client frameworks by default.
 - Hiding important project behavior inside generated code.
 - Creating a shared core package before at least two modules reveal real

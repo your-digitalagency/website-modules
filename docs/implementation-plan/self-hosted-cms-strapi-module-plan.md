@@ -1,4 +1,4 @@
-# Self-Hosted Strapi CMS Module
+# Self-Hosted `cms-strapi` Module
 
 ## Summary
 
@@ -23,13 +23,13 @@ Reference sources:
 
 ## Key Changes
 
-- Add `packages/cms-strapi` with strict TypeScript helpers for Strapi REST
+- Add `modules/cms-strapi/astro` with strict TypeScript helpers for Strapi REST
   response types, Czech default locale `cs`, locale-aware query builders, and
   optional API token support.
 - Export Astro Content Layer helpers using a native custom Astro loader. The
   community Strapi loader currently peers on Astro 6, while this repository uses
   Astro 7.
-- Extend `packages/modules-cli` with `cms-strapi` support in `list`, `doctor`,
+- Extend `modules/modules-cli` with `cms-strapi` support in `list`, `doctor`,
   and `add`.
 - Install `@website-modules/cms-strapi` into consuming sites.
 - Generate `src/content.config.ts` only if missing, preserving the installer
@@ -38,8 +38,8 @@ Reference sources:
   `STRAPI_URL`, `STRAPI_API_TOKEN`, and `STRAPI_DEFAULT_LOCALE=cs`.
 - Document self-hosted Strapi setup with Community Edition, PostgreSQL for
   production, SQLite only for local development, and self-owned upload storage.
-- Keep `fixtures/strapi-cms` as a local development-only Strapi app. Do not
-  install or copy it into consuming websites.
+- Keep `modules/cms-strapi/strapi` as the reusable Strapi starter copied for each
+  customer backend.
 
 ## Localization
 
@@ -69,6 +69,6 @@ bun run build
 
 - V1 connects Astro to an existing self-hosted Strapi instance.
 - No Strapi Cloud hosting is used.
-- No paid Strapi CMS features are required.
+- No paid Strapi features are required.
 - Manual Czech translation is acceptable; automatic AI translation is out of
   scope because it is paid.

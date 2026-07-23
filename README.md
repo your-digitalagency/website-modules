@@ -24,34 +24,26 @@ website-modules/
   bun.lock
   README.md
   docs/
-  packages/
+  modules/
     modules-cli/
-    cms-tina/
     cms-strapi/
+      astro/
+      strapi/
+      README.md
   fixtures/
     astro-basic/
-    astro-cms-tina/
-    strapi-cms/
 ```
 
-- `packages/modules-cli/` installs modules into consuming projects.
-- `packages/cms-tina/` contains the TinaCMS module.
-- `packages/cms-strapi/` contains the self-hosted Strapi connector module.
+- `modules/modules-cli/` installs modules into consuming projects.
+- `modules/cms-strapi/` contains the reusable `cms-strapi` bundle.
+- `modules/cms-strapi/astro/` contains the website-side Astro connector package.
+- `modules/cms-strapi/strapi/` contains the customer-owned Strapi backend app.
 - `fixtures/astro-basic/` is a clean Astro project used as a neutral baseline.
-- `fixtures/astro-cms-tina/` is the Tina-installed Astro fixture.
-- `fixtures/strapi-cms/` is a local self-hosted Strapi app for developing the
-  Strapi connector against a real CMS.
 - `docs/` keeps implementation plans and architecture notes.
 - Consuming websites keep their own content, routes, design, secrets, and
   deployment config.
 
 Install modules through the Git-backed CLI:
-
-```bash
-bunx github:your-digitalagency/website-modules add cms-tina
-```
-
-For a self-hosted Strapi CMS connector:
 
 ```bash
 bunx github:your-digitalagency/website-modules add cms-strapi
@@ -81,57 +73,27 @@ bun run dev
 ```
 
 That opens an interactive selector for module-specific dev targets. Choose
-`astro-basic` for a clean Astro app with no CMS, `cms-tina` to build Tina's
-generated admin files and start the Tina fixture, or `cms-strapi` to watch the
-self-hosted Strapi connector package and start the local Strapi CMS fixture.
+`astro-basic` for a clean Astro app with no CMS, or `cms-strapi` to watch the
+Astro connector package and start the `cms-strapi` Strapi app.
 
 You can also skip the prompt:
 
 ```bash
-bun run dev -- cms-tina
 bun run dev -- cms-strapi
 ```
 
-The Strapi fixture opens:
+The `cms-strapi` Strapi app opens:
 
 ```text
 http://localhost:1337/admin
 ```
 
-It is a development fixture only. The `cms-strapi` installer does not copy or
-scaffold this backend into consuming websites; consuming projects should host
-their own Strapi app and connect Astro with `STRAPI_URL` and
-`STRAPI_API_TOKEN`.
+The Strapi app is copied only when the `cms-strapi` installer is run with
+`--strapi-target`. Consuming projects should host their own cloned Strapi app
+and connect Astro with `STRAPI_URL` and `STRAPI_API_TOKEN`.
 
-The Tina fixture opens:
-
-```text
-http://localhost:4321/
-http://localhost:4321/admin/
-```
-
-The Tina fixture uses `fixtures/astro-cms-tina/.env` for Tina settings:
-
-```bash
-NEXT_PUBLIC_TINA_CLIENT_ID=your_tina_client_id
-NEXT_PUBLIC_TINA_BRANCH=module/cms
-TINA_TOKEN=your_tina_token
-```
-
-For local preview, the fixture skips TinaCloud validation and search indexing in
-`dev`, so placeholder values are enough to build the admin shell. Production
-`build` still runs Tina's normal cloud checks and needs real TinaCloud values.
-
-To reinstall the CMS module into the fixture while developing the installer:
-
-```bash
-cd fixtures/astro-cms-tina
-bun ../../packages/modules-cli/src/cli.ts add cms-tina '--module-ref=workspace:*'
-```
-
-Generated Tina and Astro output is ignored by Git. Keep source changes in
-`packages/`, `fixtures/astro-basic/src/`, `fixtures/astro-cms-tina/src/`,
-`fixtures/astro-cms-tina/tina/config.ts`, and fixture content files.
+Generated Astro output is ignored by Git. Keep source changes in `modules/` and
+`fixtures/astro-basic/src/`.
 
 Useful checks from the repository root:
 
@@ -149,14 +111,14 @@ Use `bun install --frozen-lockfile` in CI and deployment environments.
 .
 ├── .agents/skills/     # Project-local Codex skills
 ├── docs/               # Plans and architecture notes
-├── fixtures/
-│   ├── astro-basic/    # Minimal Astro fixture for install tests
-│   ├── astro-cms-tina/ # Tina-installed Astro fixture
-│   └── strapi-cms/     # Self-hosted Strapi development fixture
-├── packages/
+├── modules/
 │   ├── modules-cli/    # Bun CLI for adding modules to projects
-│   ├── cms-tina/       # TinaCMS module
-│   └── cms-strapi/     # Self-hosted Strapi connector module
+│   └── cms-strapi/
+│       ├── astro/      # Website-side Astro connector package
+│       ├── strapi/     # Customer-owned Strapi backend app
+│       └── README.md   # Module workflow
+├── fixtures/
+│   └── astro-basic/    # Minimal Astro fixture for install tests
 ├── bun.lock
 ├── package.json
 ├── skills-lock.json
@@ -201,9 +163,9 @@ Also verify:
 ## Documentation
 
 - [Reusable Website Modules Plan](docs/implementation-plan/reusable-website-modules-plan.md)
-- [TinaCMS Module Plan](docs/implementation-plan/tina-cms-module-plan.md)
-- [Self-Hosted Strapi CMS Module Plan](docs/implementation-plan/self-hosted-strapi-cms-module-plan.md)
-- [Self-Hosted Strapi CMS Setup](docs/cms-strapi-self-hosting.md)
+- [Self-Hosted `cms-strapi` Module Plan](docs/implementation-plan/self-hosted-cms-strapi-module-plan.md)
+- [`cms-strapi` Module README](modules/cms-strapi/README.md)
+- [Self-Hosted `cms-strapi` Setup](docs/cms-strapi-self-hosting.md)
 - [Astro documentation](https://docs.astro.build/)
 - [Bun documentation](https://bun.com/docs)
 - [TypeScript documentation](https://www.typescriptlang.org/docs/)

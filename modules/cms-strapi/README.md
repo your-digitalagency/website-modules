@@ -1,6 +1,6 @@
-# Installing The Strapi CMS Module
+# Installing The `cms-strapi` Module
 
-Use this workflow when adding the self-hosted Strapi CMS module to a new Astro
+Use this workflow when adding the self-hosted `cms-strapi` module to a new Astro
 website.
 
 ## Architecture
@@ -8,18 +8,29 @@ website.
 Each website has two separate parts:
 
 - Astro frontend: installs `cms-strapi` from this repository.
-- Strapi backend: copied from `fixtures/strapi-cms` and hosted separately.
+- Strapi backend: copied from `modules/cms-strapi/strapi` and hosted separately.
 
 The module installer does not copy or create the Strapi backend. It only wires
 the Astro website to a Strapi API.
 
-## 1. Create The Strapi Backend
+## 1. Install The Astro Connector And Backend Starter
 
-Copy the reusable Strapi starter from this repository:
+In the Astro website project, install the connector and copy the reusable
+Strapi backend starter in one step:
 
 ```bash
-cp -R website-modules/fixtures/strapi-cms client-strapi-cms
-cd client-strapi-cms
+bunx github:your-digitalagency/website-modules add cms-strapi --strapi-target=../client-cms-strapi
+bun install
+```
+
+The installer changes only the Astro project by default. The
+`--strapi-target` flag explicitly asks it to copy `modules/cms-strapi/strapi` to a
+separate backend directory. It refuses to overwrite an existing target.
+
+Then install and run the backend:
+
+```bash
+cd ../client-cms-strapi
 npm install
 npm run develop
 ```
@@ -45,20 +56,12 @@ The starter already includes:
 For production, switch the Strapi backend to PostgreSQL and self-owned upload
 storage before deployment.
 
-## 2. Install The Astro Connector
-
-In the Astro website project:
-
-```bash
-bunx github:your-digitalagency/website-modules add cms-strapi
-bun install
-```
-
 The installer adds:
 
 - `@website-modules/cms-strapi`
 - `src/content.config.ts`
 - `.env.example` entries for Strapi connection settings
+- an optional copied Strapi backend starter when `--strapi-target` is passed
 
 Configure the website environment:
 
@@ -71,12 +74,12 @@ STRAPI_DEFAULT_LOCALE=cs
 Create a read-only Strapi API token in the Strapi admin and use it as
 `STRAPI_API_TOKEN` for builds.
 
-## 3. Develop Locally
+## 2. Develop Locally
 
 Run Strapi from the backend project:
 
 ```bash
-cd client-strapi-cms
+cd client-cms-strapi
 npm run develop
 ```
 
@@ -87,20 +90,20 @@ cd client-website
 bun run dev
 ```
 
-In this module repository, use the local fixture:
+In this module repository, run both module parts locally:
 
 ```bash
 bun run dev -- cms-strapi
 ```
 
-That starts `fixtures/strapi-cms` and watches the connector package.
+That starts `modules/cms-strapi/strapi` and watches the connector package.
 
-## 4. Integration Boundary
+## 3. Integration Boundary
 
 Repeat the Astro connector install for every website.
 
 Do not repeat Czech/i18n/admin setup by hand. Keep that encoded in
-`fixtures/strapi-cms`, then copy that folder when creating a new Strapi backend.
+`modules/cms-strapi/strapi`, then copy that folder when creating a new Strapi backend.
 
-Do not let `website-modules add cms-strapi` mutate a remote Strapi backend. The
-installer should stay safe and only change the Astro website files.
+Do not let `website-modules add cms-strapi` mutate a remote Strapi backend.
+`--strapi-target` only copies a new local backend starter directory.

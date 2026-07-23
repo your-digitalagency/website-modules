@@ -1,0 +1,35 @@
+{
+  "name": "cms-strapi",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A Strapi application",
+  "scripts": {
+    "build": "APP_KEYS=templateKeyA,templateKeyB API_TOKEN_SALT=templateApiTokenSalt ADMIN_JWT_SECRET=templateAdminJwtSecret TRANSFER_TOKEN_SALT=templateTransferTokenSalt JWT_SECRET=templateJwtSecret ENCRYPTION_KEY=templateEncryptionKey STRAPI_PLUGIN_I18N_INIT_LOCALE_CODE=cs STRAPI_TELEMETRY_DISABLED=true strapi build",
+    "console": "APP_KEYS=templateKeyA,templateKeyB API_TOKEN_SALT=templateApiTokenSalt ADMIN_JWT_SECRET=templateAdminJwtSecret TRANSFER_TOKEN_SALT=templateTransferTokenSalt JWT_SECRET=templateJwtSecret ENCRYPTION_KEY=templateEncryptionKey STRAPI_PLUGIN_I18N_INIT_LOCALE_CODE=cs STRAPI_TELEMETRY_DISABLED=true strapi console",
+    "dev": "APP_KEYS=templateKeyA,templateKeyB API_TOKEN_SALT=templateApiTokenSalt ADMIN_JWT_SECRET=templateAdminJwtSecret TRANSFER_TOKEN_SALT=templateTransferTokenSalt JWT_SECRET=templateJwtSecret ENCRYPTION_KEY=templateEncryptionKey STRAPI_PLUGIN_I18N_INIT_LOCALE_CODE=cs STRAPI_TELEMETRY_DISABLED=true strapi develop",
+    "develop": "APP_KEYS=templateKeyA,templateKeyB API_TOKEN_SALT=templateApiTokenSalt ADMIN_JWT_SECRET=templateAdminJwtSecret TRANSFER_TOKEN_SALT=templateTransferTokenSalt JWT_SECRET=templateJwtSecret ENCRYPTION_KEY=templateEncryptionKey STRAPI_PLUGIN_I18N_INIT_LOCALE_CODE=cs STRAPI_TELEMETRY_DISABLED=true strapi develop",
+    "start": "APP_KEYS=templateKeyA,templateKeyB API_TOKEN_SALT=templateApiTokenSalt ADMIN_JWT_SECRET=templateAdminJwtSecret TRANSFER_TOKEN_SALT=templateTransferTokenSalt JWT_SECRET=templateJwtSecret ENCRYPTION_KEY=templateEncryptionKey STRAPI_PLUGIN_I18N_INIT_LOCALE_CODE=cs STRAPI_TELEMETRY_DISABLED=true strapi start",
+    "strapi": "APP_KEYS=templateKeyA,templateKeyB API_TOKEN_SALT=templateApiTokenSalt ADMIN_JWT_SECRET=templateAdminJwtSecret TRANSFER_TOKEN_SALT=templateTransferTokenSalt JWT_SECRET=templateJwtSecret ENCRYPTION_KEY=templateEncryptionKey STRAPI_PLUGIN_I18N_INIT_LOCALE_CODE=cs STRAPI_TELEMETRY_DISABLED=true strapi",
+    "upgrade": "npx @strapi/upgrade latest",
+    "upgrade:dry": "npx @strapi/upgrade latest --dry"
+  },
+  "dependencies": {
+    "@strapi/plugin-users-permissions": "5.50.2",
+    "@strapi/strapi": "5.50.2",
+    "better-sqlite3": "12.8.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "react-router-dom": "^6.0.0",
+    "styled-components": "^6.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=20.0.0 <=26.x.x",
+    "npm": ">=6.0.0"
+  }
+}
